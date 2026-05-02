@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bias/Brainrot Selector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bg-music" src="music.mp3" loop preload="auto" autoplay></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Toggle music" title="Toggle music">🔊</button>
+  <main class="app-shell">
+    <header class="hero" id="start-screen">
+      <p class="eyebrow">very scientific personality bracket</p>
+      <h1>Bias/Brainrot Selector</h1>
+      <p class="hero-copy">Click through the matchups and discover your ultimate bias/brainrot.</p>
+      <button class="primary-action" id="start-button" type="button">
+        Start the chaos
+        <span aria-hidden="true">*</span>
+      </button>
+    </header>
+
+    <section class="matchup-screen hidden" id="matchup-screen" aria-labelledby="matchup-title">
+      <div class="round-bar" aria-live="polite">
+        <div>
+          <p class="eyebrow" id="round-label">Round 1</p>
+          <h2 id="matchup-title">Pick your fighter</h2>
+        </div>
+        <p class="match-count" id="match-count">Matchup 1 of 4</p>
+      </div>
+
+      <div class="progress-shell" aria-label="Bracket progress">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="versus-layout">
+        <button class="choice-card" id="choice-a" type="button">
+          <span class="choice-tag">Option A</span>
+          <span class="choice-image-wrap" aria-hidden="true">
+            <img class="choice-image" src="images/fanumtax.png" alt="">
+          </span>
+          <strong class="choice-name">Fanum Tax</strong>
+          <span class="choice-subtitle">tap if this is the vibe</span>
+        </button>
+
+        <div class="versus-badge" aria-hidden="true">VS</div>
+
+        <button class="choice-card" id="choice-b" type="button">
+          <span class="choice-tag">Option B</span>
+          <span class="choice-image-wrap" aria-hidden="true">
+            <img class="choice-image" src="images/therizzler.png" alt="">
+          </span>
+          <strong class="choice-name">The Rizzler</strong>
+          <span class="choice-subtitle">tap if this one clears</span>
+        </button>
+      </div>
+
+      <p class="micro-copy" id="micro-copy">Choose with your whole chest. No pressure, except all of it.</p>
+    </section>
+
+    <section class="result-screen hidden" id="result-screen" aria-labelledby="result-title" aria-live="polite">
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <p class="eyebrow">bracket has spoken</p>
+      <h2 id="result-title">Your final brainrot is...</h2>
+      <figure class="winner-frame">
+        <img class="winner-image" id="winner-image" src="images/fanumtax.png" alt="">
+      </figure>
+      <p class="winner-name" id="winner-name">Fanum Tax</p>
+      <p class="result-copy" id="result-copy">This result is legally binding in the group chat.</p>
+      <button class="primary-action" id="restart-button" type="button">Run it back</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
